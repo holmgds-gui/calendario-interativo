@@ -299,6 +299,53 @@ dialog{border:1px solid var(--line);border-radius:18px}
  dialog{border-radius:18px 18px 0 0;border-width:1px 0 0}
 }
 @media (max-width:370px){#marca{gap:6px}#marca .selo{width:36px;height:36px}#marca .iasd{width:42px}#marca #btModo{padding:8px 10px}h1{font-size:1.4rem}header{padding-left:12px}}
+
+/* ===== ano inteiro ===== */
+#btAno{background:none;color:#fff;display:flex;align-items:center;gap:6px;flex:none;padding:8px 10px}
+#btAno svg{width:19px;height:19px}
+#anoPop{width:min(880px,94vw)}
+#anoMeses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#anoMeses .mini-mes{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;background:var(--chao);border:2px solid transparent;border-radius:10px;padding:8px 6px;text-align:left;font-weight:600}
+#anoMeses .mini-mes.atual{border-color:var(--ouro)}
+.mini-mes strong{display:block;font-weight:900;font-size:.88rem;text-transform:uppercase;margin:0 0 5px 2px}
+.mini-grade{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px}
+.mini-grade i{font-style:normal;aspect-ratio:1;display:grid;place-items:center;font-size:.62rem;font-weight:700;line-height:1;border-radius:3px;color:var(--mute)}
+.mini-grade i.d{color:var(--ink)}
+.mini-grade i.sab{color:#ffac5c}
+.mini-grade i.sab:not(.tem){background:#5a2b4a66}
+.mini-grade i.tem{font-weight:900}
+.mini-grade i.hoje{outline:2px solid var(--ink)}
+/* ===== janela do dia em placas ===== */
+#popData{background:var(--verde);color:#fff;border:3px solid #fff;border-radius:10px;box-shadow:0 0 0 3px var(--verde);padding:9px 14px;margin:3px 3px 16px}
+#popData.sab,#previa strong.dt.sab{background:linear-gradient(90deg,#553a86,#a8376a,#c95a24);box-shadow:0 0 0 3px #7a3a6b}
+#popLista .item{background:var(--fundo);color:var(--tx);border-radius:12px;padding:14px 16px;margin-bottom:10px;box-shadow:inset 0 0 0 2px var(--fundo),inset 0 0 0 4px #fff}
+#popLista .item .barra{display:none}
+#popLista .item strong{font-size:1.12rem;font-weight:900;line-height:1.25}
+#popLista .item small{color:inherit;font-weight:600}
+#popLista .item button{background:#141519;color:#f6efd9}
+#popLista .item button.ok{background:transparent;color:var(--tx);box-shadow:inset 0 0 0 2.5px currentColor;border-radius:50%}
+#popLista .item button.apagar{color:#ff8a95}
+#popLista .item button.apagar.certeza{background:#e0344c;color:#fff}
+#popLista .item.feito{opacity:.65}
+#popLista .item.feito button.ok{background:#3ecf8e;color:#0c1b33}
+#previa strong.dt{background:var(--verde);color:#fff;border:2px solid #fff;border-radius:8px;padding:5px 10px;margin-bottom:8px}
+#previa strong.dt.sab{box-shadow:none}
+#previa button.placa-ev{background:var(--fundo);color:var(--tx);border-radius:10px;font-weight:900;padding:10px 12px;box-shadow:inset 0 0 0 2px var(--fundo),inset 0 0 0 3.5px #fff}
+#previa button.placa-ev i{display:none}
+#previa button.placa-ev small{color:inherit;font-weight:600}
+/* ===== sábado em destaque: cores de pôr do sol ===== */
+.wd:last-child{color:#141519;background:linear-gradient(90deg,#ffab3d,#ff6f59);border-radius:6px;font-weight:900}
+#dias>.day:nth-child(7n):not(.cheio):not(.pintado){background:linear-gradient(180deg,#342a58 0%,#6d2f58 58%,#a04a2b 100%)}
+#dias>.day:nth-child(7n):not(.cheio):not(.pintado) .n:not(:is(.hoje .n)){color:#ffe2b8}
+@media (max-width:640px){
+ #btAno{padding:8px 6px}
+ #btAno span{display:none}
+ #anoPop{width:100%}
+ #anoMeses{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ #anoMeses .mini-mes{padding:6px 3px;border-radius:8px}
+ .mini-mes strong{font-size:.68rem}
+ .mini-grade i{font-size:.5rem;border-radius:2px}
+}
 </style>
 </head>
 <body>
@@ -310,6 +357,7 @@ dialog{border:1px solid var(--line);border-radius:18px}
 <nav id="cals" aria-label="Calendários"></nav>
  <header>
   <h1 id="titulo"></h1>
+  <button type="button" id="btAno" aria-label="Ver o ano inteiro" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="5" height="5" rx="1.2"/><rect x="9.5" y="3" width="5" height="5" rx="1.2"/><rect x="16" y="3" width="5" height="5" rx="1.2"/><rect x="3" y="9.5" width="5" height="5" rx="1.2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.2"/><rect x="16" y="9.5" width="5" height="5" rx="1.2"/><rect x="3" y="16" width="5" height="5" rx="1.2"/><rect x="9.5" y="16" width="5" height="5" rx="1.2"/><rect x="16" y="16" width="5" height="5" rx="1.2"/></svg><span>Ano</span></button>
   <button id="ant" aria-label="Mês anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <button id="prox" aria-label="Próximo mês"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
  </header>
@@ -386,6 +434,12 @@ dialog{border:1px solid var(--line);border-radius:18px}
   <p class="erro" id="calErro"></p>
   <div class="acoes"><button type="button" id="calApaga" class="apagaCal">Excluir calendário</button><button type="button" id="calCancel">Cancelar</button><button class="pri" id="calOk">Criar</button></div>
  </form>
+</dialog>
+
+<dialog id="anoPop" aria-label="O ano inteiro">
+ <h3 tabindex="-1" autofocus>2027 inteiro</h3>
+ <div id="anoMeses"></div>
+ <div class="acoes"><button type="button" id="anoFechar">Fechar</button></div>
 </dialog>
 
 <dialog id="intro" aria-label="Apresentação do calendário">
@@ -593,6 +647,7 @@ function botaoApagar(ev){
 function linhaEvento(ev,comData){
  const item=el("div","item"+(ev.feito?" feito":"")),barra=el("span","barra"),txt=el("div","txt");
  barra.style.background=corDe(ev);
+ item.style.setProperty("--fundo",corDe(ev));item.style.setProperty("--tx",textoSobre(corDe(ev)));
  const [,m,d]=ev.data.split("-");
  txt.append(el("strong",null,ev.titulo));
  if(ev.calNome)txt.append(el("span","etq",ev.calNome));
@@ -656,11 +711,36 @@ function desenhar(){
  const doMes=evs.filter(e=>+e.data.slice(5,7)===mes+1);
  $("lista").replaceChildren(...(doMes.length?doMes.map(e=>linhaEvento(e,true)):[el("p","vazio",!carregado?"Carregando…":modo==="editar"?"Nada marcado neste mês. Toque em um dia para criar.":"Nada marcado neste mês.")]));
  if($("pop").open)desenharPop();
+ if($("anoPop").open)desenharAno();
  }
+
+// os 12 meses de uma vez: toque num mês para abrir
+function desenharAno(){
+ const porDia={};for(const e of eventos())(porDia[e.data]??=[]).push(e);
+ $("anoMeses").replaceChildren(...MESES.map((nome,m)=>{
+  const b=el("button","mini-mes"+(m===mes?" atual":""));b.type="button";
+  const g=el("span","mini-grade"),ini=new Date(2027,m,1).getDay(),total=new Date(2027,m+1,0).getDate();let marcados=0;
+  for(let i=0;i<ini;i++)g.append(el("i"));
+  for(let d=1;d<=total;d++){
+   const data=iso(m,d),evs=porDia[data]||[],pintado=docs["day:"+data]?.cor,c=el("i","d"+((ini+d-1)%7===6?" sab":""),d);
+   const cores=evs.length?evs.map(corDe):pintado?[tom(pintado)]:[];
+   if(cores.length){c.classList.add("tem");c.style.background=fatias(cores);c.style.color=textoSobre(cores[0])}
+   if(evs.length)marcados++;
+   if(m===agora.getMonth()&&d===agora.getDate()&&agora.getFullYear()===2027)c.classList.add("hoje");
+   g.append(c);
+  }
+  b.append(el("strong",null,nome),g);b.setAttribute("aria-label",`${nome}, ${marcados} dias marcados`);
+  b.onclick=()=>{mes=m;$("anoPop").close();desenhar();scrollTo({top:0,behavior:calmo?"auto":"smooth"})};
+  return b;
+ }));
+}
+$("btAno").onclick=()=>{esconderPrevia();desenharAno();$("anoPop").showModal();$("anoPop").scrollTop=0};
+$("anoFechar").onclick=()=>$("anoPop").close();
 
 function desenharPop(){
  const [,m,d]=diaAberto.split("-");
  $("popData").textContent=`${SEM[new Date(diaAberto+"T12:00").getDay()]}, ${+d} de ${MESES[+m-1]}`;
+ $("popData").classList.toggle("sab",new Date(diaAberto+"T12:00").getDay()===6);
  const doDia=eventos().filter(e=>e.data===diaAberto),lerSo=modo!=="editar";
  $("popLista").replaceChildren(...doDia.map(ev=>linhaEvento(ev,false)),
   ...(lerSo&&!doDia.length?[el("p","vazio","Nada marcado neste dia.")]:[]),
@@ -693,7 +773,7 @@ function abrir(data,chave){
  if(chave&&modo==="editar"){$("fCab").scrollIntoView({block:"start",behavior:calmo?"auto":"smooth"});if(matchMedia("(pointer:fine)").matches)$("fTit").focus({preventScroll:true})}
 }
 // tocar fora fecha (sem perder o que foi digitado)
-for(const d of [$("pop"),$("tiposPop")]){
+for(const d of [$("pop"),$("tiposPop"),$("anoPop")]){
  let fora=false;
  const eFora=e=>{const r=d.getBoundingClientRect();return e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)};
  d.addEventListener("pointerdown",e=>fora=eFora(e));
@@ -754,11 +834,11 @@ function mostrarPrevia(dia,data){
  clearTimeout(tPrevia);
  tPrevia=setTimeout(()=>{
   const [,m,d]=data.split("-"),lista=eventos().filter(e=>e.data===data);
-  const itens=lista.map(ev=>{const b=el("button"),i=el("i"),t=el("span");b.type="button";i.style.background=corDe(ev);
+  const itens=lista.map(ev=>{const b=el("button"),i=el("i"),t=el("span");b.type="button";i.style.background=corDe(ev);b.className="placa-ev";b.style.setProperty("--fundo",corDe(ev));b.style.setProperty("--tx",textoSobre(corDe(ev)));
    t.append(ev.titulo,el("small",null,[ev.calNome,ev.hora,ev.tipoNome||tipoDe(ev.tipo).nome,ev.quem,ev.feito?"feito":""].filter(Boolean).join(", ")));
    if(ev.obs)t.append(el("small",null,ev.obs));b.append(i,t);b.onclick=()=>abrir(data,ev.chave);return b});
   const mais=el("button","add","+ Adicionar");mais.type="button";mais.onclick=()=>abrir(data);
-  previa.replaceChildren(el("strong","dt",`${SEM[new Date(data+"T12:00").getDay()]}, ${+d} de ${MESES[+m-1]}`),...(itens.length?itens:[el("span","vazio","Dia livre.")]),mais);
+  previa.replaceChildren(el("strong","dt"+(new Date(data+"T12:00").getDay()===6?" sab":""),`${SEM[new Date(data+"T12:00").getDay()]}, ${+d} de ${MESES[+m-1]}`),...(itens.length?itens:[el("span","vazio","Dia livre.")]),mais);
   const r=dia.getBoundingClientRect(),h=previa.offsetHeight,w=previa.offsetWidth;
   const acima=r.top>h+16;
   previa.style.left=Math.max(8,Math.min(r.left+r.width/2-w/2,document.documentElement.clientWidth-w-8))+scrollX+"px";
@@ -1000,7 +1080,7 @@ async function sincronizar(){
  catch{$("aviso").hidden=false;$("aviso").textContent="Sem conexão: mostrando o que já estava carregado."}
 }
 // ===== puxar janelas para baixo para fechar =====
-for(const d of [$("pop"),$("tiposPop"),$("calPop"),$("senhaPop")]){
+for(const d of [$("pop"),$("tiposPop"),$("calPop"),$("senhaPop"),$("anoPop")]){
  const pega_=el("i","puxador");pega_.setAttribute("aria-hidden","true");d.prepend(pega_);
  let p=null;
  d.addEventListener("input",()=>d.dataset.sujo="1");d.addEventListener("close",()=>delete d.dataset.sujo);
