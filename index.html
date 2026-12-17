@@ -29,8 +29,8 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html{overflow-x:clip}
-#btModo,#btAno{position:fixed;transform:translate3d(0,0,0);-webkit-transform:translate3d(0,0,0);backface-visibility:hidden;-webkit-backface-visibility:hidden}
-#btModo:active,#btAno:active{transform:translate3d(0,0,0) scale(.95)}
+#baixo{position:sticky;bottom:0;height:0;z-index:15;pointer-events:none}
+#baixo>button{pointer-events:auto}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
 main{max-width:1040px;margin:auto;padding:0 24px 48px}
 h1,h2,h3{font-weight:800;letter-spacing:-.025em;line-height:1.15}
@@ -299,7 +299,7 @@ dialog{border:1px solid var(--line);border-radius:18px}
 @media (max-width:370px){#marca{gap:6px}#marca .selo{width:36px;height:36px}#marca .iasd{width:42px}#marca #btModo{padding:8px 10px}h1{font-size:1.4rem}header{padding-left:12px}}
 
 /* ===== ano inteiro ===== */
-#btAno{position:fixed;right:max(16px,calc(50vw - 520px));bottom:calc(18px + env(safe-area-inset-bottom));z-index:15;display:flex;align-items:center;gap:8px;background:var(--ouro);color:#141519;border-radius:999px;padding:13px 20px;font-weight:900;box-shadow:0 10px 26px #000a}
+#btAno{position:absolute;right:max(16px,calc(50vw - 520px));bottom:calc(18px + env(safe-area-inset-bottom));z-index:15;display:flex;align-items:center;gap:8px;background:var(--ouro);color:#141519;border-radius:999px;padding:13px 20px;font-weight:900;box-shadow:0 10px 26px #000a}
 #btAno svg{width:19px;height:19px}
 #anoPop{width:min(880px,94vw)}
 #anoMeses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
@@ -426,7 +426,7 @@ main{padding-bottom:96px}
  #buscaPop[open]{margin:0 auto auto;border-radius:0 0 22px 22px;padding-top:calc(16px + env(safe-area-inset-top))}
 }
 /* ===== Editar flutuante e troca de visual ===== */
-#btModo{position:fixed;left:max(16px,calc(50vw - 520px));bottom:calc(18px + env(safe-area-inset-bottom));z-index:15;display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);border-radius:999px;padding:13px 20px;font-weight:900;box-shadow:0 10px 26px #000a;white-space:nowrap}
+#btModo{position:absolute;left:max(16px,calc(50vw - 520px));bottom:calc(18px + env(safe-area-inset-bottom));z-index:15;display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);border-radius:999px;padding:13px 20px;font-weight:900;box-shadow:0 10px 26px #000a;white-space:nowrap}
 #btModo::before{content:"";width:17px;height:17px;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 21l1-5L15.500 4.500a2.100 2.100 0 0 1 3 0l1 1a2.100 2.100 0 0 1 0 3L8 20z'/%3E%3C/svg%3E")}
 html[data-modo="editar"] #btModo::before{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 5c5 0 9 4 11 7-2 3-6 7-11 7S3 15 1 12c2-3 6-7 11-7zm0 3.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z'/%3E%3C/svg%3E")}
 html[data-todos="1"] #btModo{display:none}
@@ -605,6 +605,7 @@ html[data-tema="real"] .day.fora{opacity:.4}
 #agLink{font-size:.8rem!important;text-overflow:ellipsis}
 #agAssina .pri{width:100%;padding:12px}
 #agSubInfo{margin:8px 0 0}
+@media (max-width:640px){main #marca{padding-top:34px}}
 </style>
 </head>
 <body>
@@ -629,8 +630,10 @@ html[data-tema="real"] .day.fora{opacity:.4}
  <div id="lista"></div>
 <footer id="rodape"><strong>Comunidade Adventista Route 77</strong><span>Auditório do Colégio Adventista Centenário</span><span>R. Jordânia, 339, Cajuru, Curitiba</span></footer>
 </main>
+<div id="baixo">
 <button type="button" id="btModo">Editar</button>
  <button type="button" id="btAno" aria-label="Ver o ano inteiro" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="5" height="5" rx="1.2"/><rect x="9.5" y="3" width="5" height="5" rx="1.2"/><rect x="16" y="3" width="5" height="5" rx="1.2"/><rect x="3" y="9.5" width="5" height="5" rx="1.2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.2"/><rect x="16" y="9.5" width="5" height="5" rx="1.2"/><rect x="3" y="16" width="5" height="5" rx="1.2"/><rect x="9.5" y="16" width="5" height="5" rx="1.2"/><rect x="16" y="16" width="5" height="5" rx="1.2"/></svg><span>Ano</span></button>
+</div>
 
 
 <dialog id="pop">
