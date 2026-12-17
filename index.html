@@ -595,6 +595,10 @@ html[data-tema="des"] dialog{border-width:3px 0 0;border-radius:22px 22px 0 0;bo
 html[data-tema="des"] #btAno,html[data-tema="des"] #btModo{font-size:1.05rem}
 }
 @media (prefers-reduced-motion:reduce){D .faixa::after{animation:none}}
+
+/* dias do mês vizinho: só enfeite, não respondem a toque nem a mouse */
+.day.fora{opacity:.3;pointer-events:none;box-shadow:none!important;transform:none!important}
+html[data-tema="real"] .day.fora{opacity:.4}
 </style>
 </head>
 <body>
@@ -991,7 +995,9 @@ function desenhar(){
  requestAnimationFrame(()=>{bordas($("legenda"));bordas($("meses"))});
  $("semana").replaceChildren(...SEM.map(s=>el("div","wd",s)));
  const evs=eventos(),ini=new Date(2027,mes,1).getDay(),total=new Date(2027,mes+1,0).getDate(),cel=[];
- for(let i=0;i<ini;i++)cel.push(el("div"));
+ // os vãos do começo e do fim da grade mostram, apagados, os dias do mês vizinho
+ const antes=new Date(2027,mes,0).getDate(),fora=n=>{const f=el("div","day fora");f.append(el("span","n",n));f.setAttribute("aria-hidden","true");return f};
+ for(let i=0;i<ini;i++)cel.push(fora(antes-ini+1+i));
  for(let d=1;d<=total;d++){
   const data=iso(mes,d),b=el("div","day"),cor=docs["day:"+data]?.cor;
   if(cor){b.classList.add("pintado");b.style.setProperty("--fundo",tom(cor));b.style.setProperty("--tx",textoSobre(tom(cor)))}
@@ -1008,6 +1014,7 @@ function desenhar(){
   b.onpointerenter=x=>{if(x.pointerType==="mouse")mostrarPrevia(b,data)};b.onpointerleave=()=>sairPrevia();
   cel.push(b);
  }
+ for(let n=1;cel.length%7;n++)cel.push(fora(n));
  $("dias").replaceChildren(...cel);
  const doMes=evs.filter(e=>+e.data.slice(5,7)===mes+1);
  $("lista").replaceChildren(...(doMes.length?doMes.map(e=>linhaEvento(e,true)):[el("p","vazio",!carregado?"Carregando…":modo==="editar"?"Nada marcado neste mês. Toque em um dia para criar.":"Nada marcado neste mês.")]));
