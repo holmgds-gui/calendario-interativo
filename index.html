@@ -599,6 +599,11 @@ html[data-tema="des"] #btAno,html[data-tema="des"] #btModo{font-size:1.05rem}
 /* dias do mês vizinho: só enfeite, não respondem a toque nem a mouse */
 .day.fora{opacity:.3;pointer-events:none;box-shadow:none!important;transform:none!important}
 html[data-tema="real"] .day.fora{opacity:.4}
+#agAssina{margin:14px 0 4px;padding-top:6px;border-top:1px solid var(--line)}
+#agAssina .linha{margin-bottom:8px}
+#agLink{font-size:.8rem!important;text-overflow:ellipsis}
+#agAssina .pri{width:100%;padding:12px}
+#agSubInfo{margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -733,7 +738,13 @@ html[data-tema="real"] .day.fora{opacity:.4}
  <p id="agInfo" class="vazio"></p>
  <div id="agEscolha"><button type="button" id="agAno" class="pri"></button><button type="button" id="agMes"></button></div>
  <p id="agPassos"></p>
- <p class="vazio">Se o calendário mudar depois, é preciso baixar de novo.</p>
+ <div id="agAssina">
+  <label for="agLink">Ou assine: o celular se atualiza sozinho</label>
+  <div class="linha"><input id="agLink" readonly aria-label="Link para assinar a agenda"><button type="button" id="agCopia">Copiar</button></div>
+  <button type="button" id="agSub" class="pri">Assinar no iPhone</button>
+  <p id="agSubInfo" class="vazio"></p>
+ </div>
+ <p class="vazio" id="agAviso">Se o calendário mudar depois, é preciso baixar de novo.</p>
  <div class="acoes"><button type="button" id="agFechar">Fechar</button></div>
 </dialog>
 
@@ -1746,8 +1757,18 @@ $("btAgenda").onclick=()=>{
  $("agPassos").textContent=/iPhone|iPad|iPod/.test(ua)?"No iPhone: abra o arquivo baixado e toque em “Adicionar Tudo”."
   :/Android/.test(ua)?"No Android: abra o arquivo baixado com a Google Agenda (atualizada) ou a Agenda Samsung e confirme. Se a sua não abrir, importe no computador em calendar.google.com, em Configurações."
   :"No computador: abra o arquivo, ou na Google Agenda vá em Configurações e depois em Importar.";
+ // assinatura: o celular volta sozinho a buscar a agenda, então mudanças no site chegam lá
+ const link=SUPABASE_URL+"/functions/v1/agenda?cal="+encodeURIComponent(calAtivo===TODOS?"todos":calAtivo),ios=/iPhone|iPad|iPod/.test(ua);
+ $("agAssina").hidden=!online;$("agLink").value=link;$("agSub").hidden=!ios;$("agAviso").hidden=false;
+ $("agSubInfo").textContent=ios?"No iPhone, toque em Assinar e depois em Assinar de novo. Os feriados ficam de fora e o celular atualiza de tempos em tempos."
+  :"Google Agenda: no computador, em calendar.google.com, clique em + ao lado de “Outras agendas”, escolha “Por meio do URL” e cole o link. Depois ele aparece no celular. O Google leva algumas horas para atualizar.";
  $("agPop").showModal();
 };
+$("agLink").onclick=e=>e.target.select();
+$("agCopia").onclick=async()=>{
+ try{await navigator.clipboard.writeText($("agLink").value);aviso("Link copiado.")}catch{$("agLink").select();aviso("Selecione o link e copie.")}
+};
+$("agSub").onclick=()=>{location.href=$("agLink").value.replace(/^https:/,"webcal:")};
 $("agAno").onclick=()=>exportar(paraAgenda(),"2027");
 $("agMes").onclick=()=>exportar(doMesAgenda(),MESES[mes].toLowerCase().normalize("NFD").replace(/[^a-z]/g,""));
 $("agFechar").onclick=()=>$("agPop").close();
