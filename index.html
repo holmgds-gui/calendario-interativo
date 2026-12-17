@@ -383,6 +383,7 @@ header,#popData,#previa strong.dt{transition:background-color .4s,box-shadow .4s
 #calBox #cals button{text-align:left;padding:10px 12px;overflow:hidden;text-overflow:ellipsis;width:100%;flex:none}
 #calBox #cals #calNovo{margin-top:5px;border-top:1px solid var(--line);border-radius:0 0 8px 8px;color:var(--ouro);font-weight:700}
 #calBox #cals #calMudar{color:var(--ink);font-weight:700}
+#calBox #cals #calSenha{display:block;color:var(--ink);font-weight:700}
 #cals .dica{margin:6px 0 0;padding:9px 12px 5px;border-top:1px solid var(--line);color:var(--mute);font-size:.76rem;line-height:1.35}
 
 /* agenda embaixo do nome */
@@ -688,6 +689,20 @@ html[data-tema="real"] .day.fora{opacity:.4}
  </form>
 </dialog>
 
+<dialog id="trocaPop">
+ <h3 id="trocaTit">Trocar senha</h3>
+ <form id="trocaForm" autocomplete="off">
+  <label for="tcProva">Senha atual ou código de uso único</label>
+  <input id="tcProva" type="password" required autocomplete="off">
+  <label for="tcNova">Senha nova (6 ou mais letras e números)</label>
+  <input id="tcNova" type="password" minlength="6" maxlength="60" required autocomplete="new-password">
+  <label for="tcNova2">Repita a senha nova</label>
+  <input id="tcNova2" type="password" minlength="6" maxlength="60" required autocomplete="new-password">
+  <p class="erro" id="trocaErro"></p>
+  <div class="acoes"><button type="button" id="trocaCancel">Cancelar</button><button class="pri">Trocar senha</button></div>
+ </form>
+</dialog>
+
 <dialog id="calPop">
  <h3 id="calTit">Novo calendário</h3>
  <form id="calForm">
@@ -990,6 +1005,7 @@ function desenharCals(){
  if(cals.length>1)itens.push(item("Todos juntos",TODOS,"todos"));
  itens.push(novo);
  const vis=el("button","acao");vis.type="button";vis.id="calTema";vis.innerHTML=ICONE_PINCEL+"<span>Mudar o visual</span>";vis.onclick=()=>{$("calBox").classList.remove("aberto");$("calBt").setAttribute("aria-expanded","false");$("temaPop").showModal()};itens.push(vis);
+ if(online&&calAtivo!==TODOS){const ts=el("button","acao","Trocar senha");ts.type="button";ts.id="calSenha";ts.onclick=()=>{$("calBox").classList.remove("aberto");$("calBt").setAttribute("aria-expanded","false");abrirTroca()};itens.push(ts)}
  if(modo==="editar"){const r=el("button","acao","Renomear");r.type="button";r.id="calMudar";r.onclick=()=>abrirCal(true);itens.push(r)}
  if(modo!=="editar")itens.push(el("p","dica","Toque em Editar para criar ou renomear uma agenda."));
  if(podeInstalar()){const i=el("button","instala","Pôr ícone no celular");i.type="button";i.onclick=instalar;itens.push(i)}
@@ -1189,7 +1205,7 @@ function abrir(data,chave){
  if(chave&&modo==="editar"){$("fCab").scrollIntoView({block:"start",behavior:calmo?"auto":"smooth"});if(matchMedia("(pointer:fine)").matches)$("fTit").focus({preventScroll:true})}
 }
 // tocar fora fecha (sem perder o que foi digitado)
-for(const d of [$("pop"),$("tiposPop"),$("anoPop"),$("semanaPop"),$("buscaPop"),$("instalaPop"),$("temaPop"),$("agPop")]){
+for(const d of [$("pop"),$("tiposPop"),$("anoPop"),$("semanaPop"),$("buscaPop"),$("instalaPop"),$("temaPop"),$("agPop"),$("trocaPop")]){
  let fora=false;
  const eFora=e=>{const r=d.getBoundingClientRect();return e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)};
  d.addEventListener("pointerdown",e=>fora=eFora(e));
@@ -1379,6 +1395,23 @@ $("senhaForm").onsubmit=async e=>{e.preventDefault();senha=$("senha").value;
 };
 $("soVerBt").onclick=()=>{$("senhaPop").close();$("senha").value="";aplicarModo("ver").catch(semConexao)};
 $("senhaPop").oncancel=e=>{e.preventDefault();$("soVerBt").click()};
+
+// trocar a senha do calendário aberto
+function abrirTroca(){
+ $("trocaTit").textContent="Trocar senha de "+nomeCal();
+ $("trocaForm").reset();$("trocaErro").textContent="";$("trocaPop").showModal();
+}
+$("trocaCancel").onclick=()=>$("trocaPop").close();
+$("trocaForm").onsubmit=async e=>{
+ e.preventDefault();
+ const prova=$("tcProva").value,nova=$("tcNova").value;
+ if(nova!==$("tcNova2").value){$("trocaErro").textContent="As duas senhas novas não são iguais.";return}
+ try{
+  const ok=await rpc("cal_trocar_senha",{p_cal:calAtivo,p_prova:prova,p_nova:nova});
+  if(!ok){$("trocaErro").textContent="Senha atual ou código incorreto, ou o código venceu.";return}
+  guardaSenha(calAtivo,nova);senha=nova;$("trocaForm").reset();$("trocaPop").close();aviso("Senha trocada.");
+ }catch(err){$("trocaErro").textContent=err.message==="senha_curta"?"A senha nova é curta demais.":"Sem conexão. Tente de novo."}
+};
 
 // troca entre "ver" (sem senha) e "editar" (com a senha do calendário)
 function pintaModo(){
