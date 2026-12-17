@@ -13,6 +13,9 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="theme-color" content="#141519">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Route 77">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/png;base64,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">
 <link rel="apple-touch-icon" href="icone.png?v=3">
@@ -155,7 +158,7 @@ input[type=checkbox]{width:20px;height:20px;flex:none}
 .soVer{display:none}
 .senhaVer{background:none}
 html[data-modo="ver"] .soVer{display:flex}
-html[data-modo="ver"] :is(#form,#popCores,#popCorLab,#popDia,#previa .add,#legenda .edita,.item button){display:none}
+html[data-modo="ver"] :is(#form,#popCores,#popCorLab,#popDia,#previa .add,#legenda .edita,.item button:not(.agenda)){display:none}
 html[data-modo="ver"] .chip{cursor:pointer}
 #popDia{margin-top:10px}
 #popDia summary{cursor:pointer;font-weight:600;color:var(--mute);padding:6px 0}
@@ -395,6 +398,30 @@ main{padding-bottom:96px}
  main{padding:0 12px 96px}
  #desfazer{bottom:calc(88px + env(safe-area-inset-bottom))}
 }
+
+/* ===== repetir, buscar, agenda do celular, ícone ===== */
+#fRepLinha[hidden],#fAteBox[hidden],#fRepQtd[hidden]{display:none!important}
+#fRepQtd{margin:4px 0 0;font-size:.82rem;color:var(--mute)}
+/* na janela do dia os botões descem para a linha de baixo quando não cabem */
+#popLista .item{flex-wrap:wrap;justify-content:flex-end}
+#popLista .item .txt{flex:1 1 180px}
+#btBusca{background:none;color:#fff;width:40px;height:40px;padding:0;margin-right:4px;display:grid;place-items:center;border-radius:12px;flex:none}
+#btBusca svg{width:22px;height:22px}
+#buscaTxt{margin-bottom:8px}
+#buscaLista{display:flex;flex-direction:column;gap:6px;max-height:46vh;max-height:46dvh;overflow-y:auto;overscroll-behavior:contain}
+#buscaPop .achado{display:flex;gap:12px;align-items:center;text-align:left;background:var(--chao);border-left:6px solid var(--fundo);border-radius:10px;padding:9px 12px;flex:none}
+#buscaPop .achado .quando{flex:none;width:34px;text-align:center;font-size:1.35rem;font-weight:900;line-height:1.05}
+#buscaPop .achado .quando small{display:block;font-size:.68rem;font-weight:700;color:var(--mute)}
+#buscaPop .achado .txt{min-width:0;overflow-wrap:anywhere}
+#buscaPop .achado .txt strong,#buscaPop .achado .txt small{display:block}
+#buscaPop .achado .txt small{font-size:.78rem;font-weight:400;color:var(--mute)}
+#instalaPassos{margin:0 0 6px;padding-left:22px;line-height:1.5}
+#instalaPassos li{margin-bottom:8px}
+#cals button.instala{color:var(--ink);border-top:1px solid var(--line);border-radius:0;font-weight:700}
+@media (max-width:640px){
+ #btBusca{width:32px;margin-right:0}
+ #buscaPop[open]{margin:0 auto auto;border-radius:0 0 22px 22px;padding-top:calc(16px + env(safe-area-inset-top))}
+}
 </style>
 </head>
 <body>
@@ -405,6 +432,7 @@ main{padding-bottom:96px}
  <button type="button" id="btAno" aria-label="Ver o ano inteiro" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="5" height="5" rx="1.2"/><rect x="9.5" y="3" width="5" height="5" rx="1.2"/><rect x="16" y="3" width="5" height="5" rx="1.2"/><rect x="3" y="9.5" width="5" height="5" rx="1.2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.2"/><rect x="16" y="9.5" width="5" height="5" rx="1.2"/><rect x="3" y="16" width="5" height="5" rx="1.2"/><rect x="9.5" y="16" width="5" height="5" rx="1.2"/><rect x="16" y="16" width="5" height="5" rx="1.2"/></svg><span>Ano</span></button>
  <header>
   <h1 id="titulo"></h1>
+  <button type="button" id="btBusca" aria-label="Buscar compromisso" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
   <button id="ant" aria-label="Mês anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <button id="prox" aria-label="Próximo mês"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
  </header>
@@ -436,6 +464,11 @@ main{padding-bottom:96px}
    <div style="flex:1"><label for="fData">Dia</label><input id="fData" type="date" min="2027-01-01" max="2027-12-31" required></div>
    <div style="flex:1"><label for="fHora">Horário</label><input id="fHora" type="time"></div>
   </div>
+  <div class="linha" id="fRepLinha" style="align-items:flex-start">
+   <div style="flex:1"><label for="fRep">Repetir</label><select id="fRep"><option value="">Não repete</option><option value="7">Toda semana</option><option value="14">A cada 2 semanas</option></select></div>
+   <div style="flex:1" id="fAteBox" hidden><label for="fAte">Até o dia</label><input id="fAte" type="date" min="2027-01-01" max="2027-12-31"></div>
+  </div>
+  <p id="fRepQtd" role="status" hidden></p>
   <div class="linha" style="align-items:flex-start">
    <div style="flex:1"><label for="fTipo">Tipo</label><select id="fTipo"></select><button type="button" id="criarTipo" class="mini">+ Novo tipo</button></div>
    <div style="flex:1"><label for="fQuem">Quem</label><input id="fQuem" maxlength="60" placeholder="Nome"></div>
@@ -487,6 +520,20 @@ main{padding-bottom:96px}
  <h3 tabindex="-1" autofocus>2027 inteiro</h3>
  <div id="anoMeses"></div>
  <div class="acoes"><button type="button" id="anoFechar">Fechar</button></div>
+</dialog>
+
+<dialog id="buscaPop" aria-label="Buscar compromisso">
+ <h3>Buscar</h3>
+ <input type="search" id="buscaTxt" placeholder="Nome, pessoa, tipo ou mês" autocomplete="off" enterkeyhint="search" aria-label="O que procurar">
+ <p class="vazio" id="buscaInfo" role="status"></p>
+ <div id="buscaLista"></div>
+ <div class="acoes"><button type="button" id="buscaFechar">Fechar</button></div>
+</dialog>
+
+<dialog id="instalaPop" aria-label="Ícone na tela inicial">
+ <h3 tabindex="-1" autofocus>Ícone na tela inicial</h3>
+ <ol id="instalaPassos"></ol>
+ <div class="acoes"><button type="button" id="instalaFechar">Entendi</button></div>
 </dialog>
 
 <dialog id="semanaPop" aria-label="Imagem da semana">
@@ -690,9 +737,13 @@ function fatias(cores){
  return `linear-gradient(to bottom right, ${cores.map((c,i)=>`${c} calc(${i*p}% + ${i?.6:0}px) calc(${(i+1)*p}% - ${i<cores.length-1?.6:0}px)`).join(", ")})`;
 }
 function botaoApagar(ev){
- const x=el("button","apagar","Apagar");x.type="button";let t;
+ const x=el("button","apagar","Apagar");x.type="button";let t,todos;
  x.onclick=()=>{
-  if(!x.classList.contains("certeza")){x.classList.add("certeza");x.textContent="Confirmar?";t=setTimeout(()=>{x.classList.remove("certeza");x.textContent="Apagar"},3500);return}
+  if(!x.classList.contains("certeza")){
+   x.classList.add("certeza");x.textContent="Confirmar?";
+   const prox=ev.serie?Object.entries(docs).filter(([k,v])=>k.startsWith("ev:")&&v.serie===ev.serie&&v.data>=ev.data):[];
+   if(prox.length>1){x.textContent="Só este?";todos=el("button","apagar certeza",`Este e os próximos (${prox.length})`);todos.type="button";todos.onclick=()=>{clearTimeout(t);apagarSerie(ev,prox)};x.after(todos)}
+   t=setTimeout(()=>{x.classList.remove("certeza");x.textContent="Apagar";todos?.remove()},todos?6000:3500);return}
   clearTimeout(t);
   const antes=docs[ev.chave]??null;
   tentar(async()=>{await gravar(ev.chave,BASE[ev.chave]?{apagado:true}:null);if(editando===ev.chave)limparForm();aviso(`Apagado: ${ev.titulo}`,()=>gravar(ev.chave,antes))});
@@ -712,7 +763,9 @@ function linhaEvento(ev,comData){
  const b=el("button",null,"Editar");b.type="button";b.onclick=()=>abrir(ev.data,ev.chave);
  const ok=el("button","ok",ev.feito?"✓":"");ok.type="button";ok.setAttribute("aria-label",ev.feito?"Reabrir":"Marcar como feito");ok.title=ok.getAttribute("aria-label");ok.onclick=()=>alternarFeito(ev,ok);
  if(ev.tipo==="feriado"||modo!=="editar")ok.hidden=true;
- item.dataset.chave=ev.chave;item.append(ok,barra,txt,b,botaoApagar(ev));return item;
+ item.dataset.chave=ev.chave;item.append(ok,barra,txt);
+ if(!comData&&ev.tipo!=="feriado"){const ag=el("button","agenda","Pôr na agenda");ag.type="button";ag.onclick=()=>porNaAgenda(ev);item.append(ag)}
+ item.append(b,botaoApagar(ev));return item;
 }
 
 let mesDesenhado=-1,barraNoMes=-1;
@@ -728,6 +781,7 @@ function desenharCals(){
  itens.push(novo);
  if(modo==="editar"){const r=el("button","acao","Renomear");r.type="button";r.id="calMudar";r.onclick=()=>abrirCal(true);itens.push(r)}
  if(modo!=="editar")itens.push(el("p","dica","Toque em Editar para criar ou renomear uma agenda."));
+ if(podeInstalar()){const i=el("button","instala","Pôr ícone no celular");i.type="button";i.onclick=instalar;itens.push(i)}
  nav.replaceChildren(...itens);nav.scrollLeft=rola;requestAnimationFrame(()=>bordas(nav));
 }
 function desenhar(){
@@ -909,10 +963,10 @@ function coresDoEvento(){
  $("fCores").replaceChildren(auto,...botoes,livre);
 }
 $("fTipo").onchange=coresDoEvento;
-function limparForm(){editando=null;corEv="";$("form").reset();$("fData").value=diaAberto;$("fCab").textContent=cals.length>1&&calAtivo!==TODOS?"Novo compromisso em "+nomeCal():"Novo compromisso";$("popErro").textContent="";opcoesTipo();coresDoEvento()}
+function limparForm(){editando=null;tentativa=null;corEv="";$("form").reset();$("fData").value=diaAberto;$("fCab").textContent=cals.length>1&&calAtivo!==TODOS?"Novo compromisso em "+nomeCal():"Novo compromisso";$("popErro").textContent="";opcoesTipo();coresDoEvento();pintaRepetir()}
 function abrir(data,chave){
  esconderPrevia();diaAberto=data;limparForm();
- if(chave){const e=pega(chave);editando=chave;$("fCab").textContent="Editando compromisso";$("fTit").value=e.titulo;$("fHora").value=e.hora||"";$("fQuem").value=e.quem||"";$("fObs").value=e.obs||"";opcoesTipo(e.tipo);corEv=e.cor||"";coresDoEvento()}
+ if(chave){const e=pega(chave);editando=chave;$("fCab").textContent="Editando compromisso";$("fTit").value=e.titulo;$("fHora").value=e.hora||"";$("fQuem").value=e.quem||"";$("fObs").value=e.obs||"";opcoesTipo(e.tipo);corEv=e.cor||"";coresDoEvento();pintaRepetir()}
  const jaAberto=$("pop").open;
  $("popDia").open=false;
  if(!jaAberto){$("desfazer")?.remove();$("pop").showModal()}
@@ -921,25 +975,29 @@ function abrir(data,chave){
  if(chave&&modo==="editar"){$("fCab").scrollIntoView({block:"start",behavior:calmo?"auto":"smooth"});if(matchMedia("(pointer:fine)").matches)$("fTit").focus({preventScroll:true})}
 }
 // tocar fora fecha (sem perder o que foi digitado)
-for(const d of [$("pop"),$("tiposPop"),$("anoPop"),$("semanaPop")]){
+for(const d of [$("pop"),$("tiposPop"),$("anoPop"),$("semanaPop"),$("buscaPop"),$("instalaPop")]){
  let fora=false;
  const eFora=e=>{const r=d.getBoundingClientRect();return e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)};
  d.addEventListener("pointerdown",e=>fora=eFora(e));
  d.addEventListener("click",e=>{if(fora&&eFora(e)&&(d.id!=="pop"||retrato()===inicialForm))d.close();fora=false});
 }
-let salvando=false,inicialForm="";
+let salvando=false,inicialForm="",tentativa=null,gravados=0;
 const retrato=()=>[...$("form").elements].map(c=>c.value).join("|")+corEv;
 $("form").onsubmit=async ev=>{ev.preventDefault();
  const titulo=$("fTit").value.trim();if(!titulo||salvando)return;
  const botao=$("form").querySelector(".pri");
- const dado={titulo,data:$("fData").value,hora:$("fHora").value,tipo:$("fTipo").value,quem:$("fQuem").value.trim(),obs:$("fObs").value.trim(),cor:corEv,feito:!!docs[editando]?.feito};
- const chave=editando||"ev:"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+ const dado={titulo,data:$("fData").value,hora:$("fHora").value,tipo:$("fTipo").value,quem:$("fQuem").value.trim(),obs:$("fObs").value.trim(),cor:corEv,feito:!!docs[editando]?.feito,...(docs[editando]?.serie?{serie:docs[editando].serie}:{})};
+ const chave=editando||tentativa||(tentativa="ev:"+Date.now().toString(36)+Math.random().toString(36).slice(2,8));
+ const datas=editando?[dado.data]:datasRepetidas();
+ if(!datas.length){$("popErro").textContent="A data final precisa ser no primeiro dia ou depois.";return}
+ const varios=datas.length>1?datas.map((d,i)=>[i?`${chave}-${i}`:chave,{...dado,data:d,serie:chave.slice(3)}]):null;
  salvando=true;botao.setAttribute("aria-busy","true");
- const ok=await tentar(()=>gravar(chave,dado));
+ gravados=0;
+ const ok=await tentar(()=>varios?gravarVarios(varios):gravar(chave,dado));
  salvando=false;botao.removeAttribute("aria-busy");
- if(!ok)return;
+ if(!ok){if(gravados)$("popErro").textContent=`Salvei ${gravados} de ${varios.length}. Confira a internet e salve de novo para completar.`;return}
  diaAberto=dado.data;mes=+dado.data.slice(5,7)-1;limparForm();desenhar();
- aviso(`Salvo: ${dado.titulo}`);
+ aviso(varios?`Salvos ${varios.length}: ${dado.titulo}`:`Salvo: ${dado.titulo}`,varios?()=>gravarVarios(varios.map(([k])=>[k,null])):null);
 };
 
 $("fechar").onclick=()=>$("pop").close();
@@ -1361,6 +1419,114 @@ $("lista").addEventListener("pointerdown",e=>{
 });
 $("lista").addEventListener("dragstart",e=>e.preventDefault());
 $("lista").addEventListener("contextmenu",e=>{if(modo==="editar"&&matchMedia("(pointer:coarse)").matches)e.preventDefault()});
+
+// ===== repetir toda semana =====
+function datasRepetidas(){
+ const passo=+$("fRep").value,ini=$("fData").value,fim=$("fAte").value;
+ if(!passo||!ini)return [ini];
+ const r=[],d=new Date(ini+"T12:00");
+ while(r.length<60&&d.getFullYear()===2027&&chaveDia(d)<=fim){r.push(chaveDia(d));d.setDate(d.getDate()+passo)}
+ return r;
+}
+function pintaRepetir(){
+ $("fRepLinha").hidden=!!editando;
+ const on=!editando&&!!$("fRep").value&&!!$("fData").value;
+ $("fAteBox").hidden=$("fRepQtd").hidden=!on;
+ if(!on)return;
+ if(!$("fAte").value){const i=new Date($("fData").value+"T12:00");$("fAte").value=chaveDia(new Date(2027,Math.min(i.getMonth()+2,11)+1,0,12))}
+ const n=datasRepetidas().length;
+ $("fRepQtd").textContent=n>1?`Vai criar ${n} compromissos, um em cada data.`:"Com essa data final, só o primeiro dia é criado.";
+}
+for(const id of ["fRep","fData","fAte"])$(id).addEventListener("change",pintaRepetir);
+async function gravarVarios(pares){
+ if(modo!=="editar"||calAtivo===TODOS)throw new Error("so_ver");
+ const onde=docs,cal=calAtivo,chaveSenha=senha,antes=pares.map(([k])=>[k,onde[k]]),feitos=new Set();
+ for(const [k,d] of pares)aplica(onde,k,d);versao++;pendentes++;ultimo="";desenhar();
+ try{
+  if(online){
+   for(let i=0;i<pares.length;i+=5){
+    const r=await Promise.allSettled(pares.slice(i,i+5).map(([k,d])=>(d===null?rpc("cal_c_delete",{p_cal:cal,p_password:chaveSenha,p_key:k}):rpc("cal_c_put",{p_cal:cal,p_password:chaveSenha,p_key:k,p_data:d})).then(()=>feitos.add(k))));
+    const falhou=r.find(x=>x.status==="rejected");if(falhou)throw falhou.reason;
+   }
+   guardaCache();
+  }else guarda.set("cal27-demo",JSON.stringify(onde));
+ }catch(e){
+  for(const [k,v] of antes)if(!feitos.has(k))aplica(onde,k,v);   // fica só o que o banco confirmou
+  guardaCache();desenhar();gravados=feitos.size;throw e;
+ }finally{pendentes--;versao++}
+}
+async function apagarSerie(ev,lista){
+ const volta=lista.map(([k,v])=>[k,v]);
+ if(await tentar(()=>gravarVarios(lista.map(([k])=>[k,null])))){
+  if(lista.some(([k])=>k===editando))limparForm();
+  aviso(`Apagados ${lista.length}: ${ev.titulo}`,()=>gravarVarios(volta));
+ }
+}
+
+// ===== buscar =====
+const semAcento=t=>String(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function buscar(){
+ const q=semAcento($("buscaTxt").value).split(/\s+/).filter(Boolean),tp=ev=>ev.tipoNome||tipoDe(ev.tipo).nome;
+ const todos=Object.entries({...BASE,...docs}).filter(([k,v])=>k.startsWith("ev:")&&!v.apagado).map(([chave,v])=>({chave,...v}))
+  .sort((a,b)=>(a.data+(a.hora||"")).localeCompare(b.data+(b.hora||"")));
+ const hoje=chaveDia(agora),inicio=agora.getFullYear()<2027?"":agora.getFullYear()>2027?"9":hoje;
+ const achados=q.length?todos.filter(ev=>{const [,m,d]=ev.data.split("-");const palha=semAcento([ev.titulo,ev.quem,tp(ev),ev.obs,ev.calNome,MESES[+m-1],`${d}/${m}`].join(" "));return q.every(p=>palha.includes(p))})
+  :todos.filter(ev=>ev.data>=inicio&&ev.tipo!=="feriado");
+ const onde=cals.length>1?` em ${calAtivo===TODOS?"todas as agendas":nomeCal()}`:"";
+ $("buscaInfo").textContent=achados.length>60?`Mostrando 60 de ${achados.length}${onde}.`:q.length?(achados.length?`${achados.length} ${achados.length>1?"encontrados":"encontrado"}${onde}.`:`Nada encontrado${onde}.`):(achados.length?`Próximos compromissos${onde}:`:`Nada marcado${onde}.`);
+ $("buscaLista").replaceChildren(...achados.slice(0,60).map(ev=>{
+  const [,m,d]=ev.data.split("-"),b=el("button","achado"),dia=el("span","quando",String(+d)),txt=el("span","txt");b.type="button";
+  b.style.setProperty("--fundo",corDe(ev));
+  dia.append(el("small",null,MESES[+m-1].slice(0,3)));
+  txt.append(el("strong",null,ev.titulo),el("small",null,[SEM[new Date(ev.data+"T12:00").getDay()],ev.hora,tp(ev),ev.quem,ev.calNome].filter(Boolean).join(" • ")));
+  b.append(dia,txt);
+  b.onclick=()=>{$("buscaPop").close();ocultos.delete(ev.tipo);mes=+m-1;desenhar();abrir(ev.data)};
+  return b;
+ }));
+}
+$("btBusca").onclick=()=>{esconderPrevia();$("buscaTxt").value="";buscar();$("buscaPop").showModal();$("buscaLista").scrollTop=0;$("buscaTxt").focus()};
+$("buscaTxt").oninput=buscar;
+$("buscaFechar").onclick=()=>$("buscaPop").close();
+
+// ===== pôr na agenda do celular =====
+const aparelhoApple=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+const doisD=n=>String(n).padStart(2,"0");
+const diaJunto=d=>chaveDia(d).replace(/-/g,"");
+function horarios(ev){
+ if(!ev.hora){const f=new Date(ev.data+"T12:00");f.setDate(f.getDate()+1);return {ini:ev.data.replace(/-/g,""),fim:f.getFullYear()+doisD(f.getMonth()+1)+doisD(f.getDate()),diaTodo:true}}
+ const i=new Date(ev.data+"T"+ev.hora),f=new Date(+i+36e5),fmt=d=>d.getFullYear()+doisD(d.getMonth()+1)+doisD(d.getDate())+"T"+doisD(d.getHours())+doisD(d.getMinutes())+"00";
+ return {ini:fmt(i),fim:fmt(f),diaTodo:false};
+}
+const detalhes=ev=>[ev.tipoNome||tipoDe(ev.tipo).nome,ev.quem&&"Quem: "+ev.quem,ev.obs].filter(Boolean).join("\n");
+function arquivoAgenda(ev){
+ const h=horarios(ev),esc=t=>String(t).replace(/\\/g,"\\\\").replace(/\r?\n/g,"\\n").replace(/([,;])/g,"\\$1"),tipo=h.diaTodo?";VALUE=DATE":"";
+ return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Route 77//Calendario 2027//PT-BR","BEGIN:VEVENT",`UID:${ev.chave.replace(/[^\w-]/g,"")}@route77`,
+  `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d{3}/g,"")}`,`DTSTART${tipo}:${h.ini}`,`DTEND${tipo}:${h.fim}`,`SUMMARY:${esc(ev.titulo)}`,`DESCRIPTION:${esc(detalhes(ev))}`,
+  "BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${esc(ev.titulo)}`,`TRIGGER:${h.diaTodo?"-PT15H":"-PT1H"}`,"END:VALARM","END:VEVENT","END:VCALENDAR",""].join("\r\n");
+}
+function linkGoogle(ev){
+ const h=horarios(ev);
+ return "https://calendar.google.com/calendar/render?"+new URLSearchParams({action:"TEMPLATE",text:ev.titulo,dates:h.ini+"/"+h.fim,ctz:"America/Sao_Paulo",details:detalhes(ev)});
+}
+function porNaAgenda(ev){
+ if(!aparelhoApple){window.open(linkGoogle(ev),"_blank","noopener");return}
+ const url=URL.createObjectURL(new Blob([arquivoAgenda(ev)],{type:"text/calendar;charset=utf-8"})),a=el("a");
+ a.href=url;a.download="route77.ics";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+ aviso("Abra o arquivo baixado para pôr na agenda.");
+}
+
+// ===== ícone na tela inicial =====
+let convite=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();convite=e});
+const podeInstalar=()=>matchMedia("(pointer:coarse)").matches&&!matchMedia("(display-mode:standalone)").matches&&!navigator.standalone;
+function instalar(){
+ if(convite){convite.prompt();convite=null;return}
+ const passos=aparelhoApple?["Abra este link no Safari.","Toque em Compartilhar (o quadrado com a seta para cima).","Escolha “Adicionar à Tela de Início” e toque em Adicionar."]
+  :["Abra este link no Chrome.","Toque nos três pontinhos, no canto de cima.","Escolha “Adicionar à tela inicial” ou “Instalar app”."];
+ $("instalaPassos").replaceChildren(...passos.map(p=>el("li",null,p)));
+ $("instalaPop").showModal();
+}
+$("instalaFechar").onclick=()=>$("instalaPop").close();
 
 $("seloIntro").src=document.querySelector("#marca .selo").src;
 $("btFiltro").onclick=()=>{const abrir_=$("legenda").hidden;$("legenda").hidden=!abrir_;$("btFiltro").setAttribute("aria-expanded",abrir_);requestAnimationFrame(()=>bordas($("legenda")))};
