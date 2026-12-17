@@ -383,7 +383,6 @@ header,#popData,#previa strong.dt{transition:background-color .4s,box-shadow .4s
 #calBox #cals button{text-align:left;padding:10px 12px;overflow:hidden;text-overflow:ellipsis;width:100%;flex:none}
 #calBox #cals #calNovo{margin-top:5px;border-top:1px solid var(--line);border-radius:0 0 8px 8px;color:var(--ouro);font-weight:700}
 #calBox #cals #calMudar{color:var(--ink);font-weight:700}
-#calBox #cals #calSenha{display:block;color:var(--ink);font-weight:700}
 #cals .dica{margin:6px 0 0;padding:9px 12px 5px;border-top:1px solid var(--line);color:var(--mute);font-size:.76rem;line-height:1.35}
 
 /* agenda embaixo do nome */
@@ -432,8 +431,14 @@ main{padding-bottom:96px}
 html[data-modo="editar"] #btModo::before{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 5c5 0 9 4 11 7-2 3-6 7-11 7S3 15 1 12c2-3 6-7 11-7zm0 3.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z'/%3E%3C/svg%3E")}
 html[data-todos="1"] #btModo{display:none}
 #temaPop{width:min(440px,94vw)}
-#calBox #cals #calTema{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:700}
-#calBox #cals #calTema svg{width:17px;height:17px;flex:none}
+#calBox #cals #calAjustes{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:700}
+#calBox #cals #calAjustes svg{width:17px;height:17px;flex:none}
+#ajLista{display:flex;flex-direction:column;gap:10px}
+#ajLista button{display:flex;align-items:center;gap:14px;text-align:left;padding:12px 14px;border-radius:14px;border:2px solid var(--line)}
+#ajLista svg{width:24px;height:24px;flex:none}
+#ajLista strong{display:block;font-weight:900;font-size:1.05rem}
+#ajLista small{display:block;font-weight:400;font-size:.8rem;color:var(--mute)}
+html[data-tema="des"] #ajLista button{border-color:var(--ink)}
 #temaLista{display:flex;flex-direction:column;gap:10px}
 #temaLista button{display:flex;align-items:center;gap:14px;text-align:left;padding:10px 14px 10px 10px;border-radius:14px;border:2px solid var(--line)}
 #temaLista button[aria-pressed="true"]{border-color:var(--ouro);box-shadow:0 0 0 2px var(--ouro)}
@@ -687,6 +692,15 @@ html[data-tema="real"] .day.fora{opacity:.4}
   <p class="erro" id="senhaErro"></p>
   <div class="acoes"><button type="button" id="soVerBt" class="senhaVer">Só ver</button><button class="pri">Entrar</button></div>
  </form>
+</dialog>
+
+<dialog id="ajustesPop" aria-label="Ajustes">
+ <h3 tabindex="-1" autofocus>Ajustes</h3>
+ <div id="ajLista">
+  <button type="button" id="ajVisual"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.400 2.600a2.100 2.100 0 0 1 3 3L13 14l-3-3z"/><path d="M9.200 13.200c-2.400 0-3.700 1.500-3.800 3.700-.1 1.700-.9 2.600-2.400 3.200 1 .7 2.500 1.100 4 1.100 3 0 5-1.900 5-4.500a3 3 0 0 0-2.8-3.500z"/></svg><span><strong>Mudar o visual</strong><small>Estrada, Realista ou Desenhada.</small></span></button>
+  <button type="button" id="ajSenha"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span><strong>Trocar senha</strong><small id="ajSenhaTxt"></small></span></button>
+ </div>
+ <div class="acoes"><button type="button" id="ajFecha">Fechar</button></div>
 </dialog>
 
 <dialog id="trocaPop">
@@ -993,6 +1007,8 @@ function linhaEvento(ev,comData){
 }
 
 let mesDesenhado=-1,barraNoMes=-1;
+const ICONE_ENGRENAGEM='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
+const ICONE_CADEADO='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>';
 const ICONE_PINCEL='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.400 2.600a2.100 2.100 0 0 1 3 3L13 14l-3-3z"/><path d="M9.200 13.200c-2.400 0-3.700 1.500-3.800 3.700-.1 1.700-.9 2.600-2.400 3.200 1 .7 2.500 1.100 4 1.100 3 0 5-1.900 5-4.500a3 3 0 0 0-2.8-3.500z"/></svg>';
 function desenharCals(){
  if(ordenando?.ativo)return;
@@ -1004,8 +1020,7 @@ function desenharCals(){
  const itens=[...cals].sort((a,b)=>lugar(a)-lugar(b)).map(c=>{const b=item(c.nome,c.id);b.classList.add("ordena");return b});
  if(cals.length>1)itens.push(item("Todos juntos",TODOS,"todos"));
  itens.push(novo);
- const vis=el("button","acao");vis.type="button";vis.id="calTema";vis.innerHTML=ICONE_PINCEL+"<span>Mudar o visual</span>";vis.onclick=()=>{$("calBox").classList.remove("aberto");$("calBt").setAttribute("aria-expanded","false");$("temaPop").showModal()};itens.push(vis);
- if(online&&calAtivo!==TODOS){const ts=el("button","acao","Trocar senha");ts.type="button";ts.id="calSenha";ts.onclick=()=>{$("calBox").classList.remove("aberto");$("calBt").setAttribute("aria-expanded","false");abrirTroca()};itens.push(ts)}
+ const aj=el("button","acao");aj.type="button";aj.id="calAjustes";aj.innerHTML=ICONE_ENGRENAGEM+"<span>Ajustes</span>";aj.onclick=()=>{$("calBox").classList.remove("aberto");$("calBt").setAttribute("aria-expanded","false");abrirAjustes()};itens.push(aj);
  if(modo==="editar"){const r=el("button","acao","Renomear");r.type="button";r.id="calMudar";r.onclick=()=>abrirCal(true);itens.push(r)}
  if(modo!=="editar")itens.push(el("p","dica","Toque em Editar para criar ou renomear uma agenda."));
  if(podeInstalar()){const i=el("button","instala","Pôr ícone no celular");i.type="button";i.onclick=instalar;itens.push(i)}
@@ -1205,7 +1220,7 @@ function abrir(data,chave){
  if(chave&&modo==="editar"){$("fCab").scrollIntoView({block:"start",behavior:calmo?"auto":"smooth"});if(matchMedia("(pointer:fine)").matches)$("fTit").focus({preventScroll:true})}
 }
 // tocar fora fecha (sem perder o que foi digitado)
-for(const d of [$("pop"),$("tiposPop"),$("anoPop"),$("semanaPop"),$("buscaPop"),$("instalaPop"),$("temaPop"),$("agPop"),$("trocaPop")]){
+for(const d of [$("pop"),$("tiposPop"),$("anoPop"),$("semanaPop"),$("buscaPop"),$("instalaPop"),$("temaPop"),$("agPop"),$("trocaPop"),$("ajustesPop")]){
  let fora=false;
  const eFora=e=>{const r=d.getBoundingClientRect();return e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)};
  d.addEventListener("pointerdown",e=>fora=eFora(e));
@@ -1395,6 +1410,16 @@ $("senhaForm").onsubmit=async e=>{e.preventDefault();senha=$("senha").value;
 };
 $("soVerBt").onclick=()=>{$("senhaPop").close();$("senha").value="";aplicarModo("ver").catch(semConexao)};
 $("senhaPop").oncancel=e=>{e.preventDefault();$("soVerBt").click()};
+
+// ajustes (engrenagem)
+function abrirAjustes(){
+ const pode=online&&calAtivo!==TODOS;
+ $("ajSenha").hidden=!pode;$("ajSenhaTxt").textContent="Do calendário "+nomeCal()+".";
+ $("ajustesPop").showModal();
+}
+$("ajFecha").onclick=()=>$("ajustesPop").close();
+$("ajVisual").onclick=()=>{$("ajustesPop").close();$("temaPop").showModal()};
+$("ajSenha").onclick=()=>{$("ajustesPop").close();abrirTroca()};
 
 // trocar a senha do calendário aberto
 function abrirTroca(){
